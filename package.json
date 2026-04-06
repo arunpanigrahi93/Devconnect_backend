@@ -1,0 +1,16 @@
+{
+  "name": "dev_connect_backend",
+  "version": "1.0.0",
+  "description": "Developer Connection",
+  "license": "ISC",
+  "author": "Arun",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start": "node src/App.js",
+    "dev": "nodemon src/App.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
