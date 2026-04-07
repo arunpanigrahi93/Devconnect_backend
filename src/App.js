@@ -1,13 +1,14 @@
 const express = require("express");
-
+const connectDB = require("./config/database");
 const app = express();
-const auth = require("./middlewares/auth");
-app.use(auth);
 
-app.get("/admin/Alldata", (req, res) => {
-  res.send("All data fetched successfully");
-});
-
-app.listen(3000, () => {
-  console.log("Server is running on port 3000");
-});
+connectDB()
+  .then(() => {
+    console.log("Db connected");
+    app.listen(3000, () => {
+      console.log("Server is running on port 3000");
+    });
+  })
+  .catch((err) => {
+    console.log("Db not connected");
+  });
