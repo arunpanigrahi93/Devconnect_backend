@@ -2,15 +2,21 @@ const express = require("express");
 
 const app = express();
 
-app.use("/", (req, res) => {
-  res.send("Home");
+app.get(
+  "/user",
+  (req, res, next) => {
+    // res.send("handling 1st get request");
+    next();
+  },
+  (req, res) => {
+    res.send("handling 2nd get request");
+  },
+);
+
+app.post("/user", (req, res) => {
+  res.send("Data saved successfully");
 });
-app.use("/test", (req, res) => {
-  res.send("Test page");
-});
-app.use("/nam", (req, res) => {
-  res.send("Namaste page");
-});
+
 app.listen(3000, () => {
   console.log("Server is running on port 3000");
 });
