@@ -1,20 +1,11 @@
 const express = require("express");
 
 const app = express();
+const auth = require("./middlewares/auth");
+app.use(auth);
 
-app.get(
-  "/user",
-  (req, res, next) => {
-    // res.send("handling 1st get request");
-    next();
-  },
-  (req, res) => {
-    res.send("handling 2nd get request");
-  },
-);
-
-app.post("/user", (req, res) => {
-  res.send("Data saved successfully");
+app.get("/admin/Alldata", (req, res) => {
+  res.send("All data fetched successfully");
 });
 
 app.listen(3000, () => {
